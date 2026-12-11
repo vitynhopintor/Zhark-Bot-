@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#090711">
+<title>ZHARK BOT CONNECT</title>
+<style>
+:root{--bg:#090711;--panel:#13101e;--panel2:#191428;--line:#302544;--purple:#a66bff;--purple2:#713bd0;--text:#f5f0ff;--muted:#a99dbb;--green:#4bd69b;--red:#ff687d}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -15%,#38205b 0,transparent 42%),var(--bg);color:var(--text);font:15px/1.5 Inter,system-ui,Arial,sans-serif;min-height:100vh}
+button,input{font:inherit}.wrap{max-width:1080px;margin:auto;padding:20px 18px 48px}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 0 25px;border-bottom:1px solid #2a2238}
+.brand{display:flex;align-items:center;gap:11px}.mark{width:42px;height:42px;border-radius:13px;background:linear-gradient(135deg,#bd8aff,#6128bd);display:grid;place-items:center;font-size:22px;font-weight:900;box-shadow:0 8px 26px #8c4ce544}.brand b{letter-spacing:1.4px}.brand small{display:block;color:var(--muted);font-size:10px;letter-spacing:2.5px}
+.top-actions{display:flex;align-items:center;gap:9px}.status{font-size:11px;color:#d6c9e9;border:1px solid var(--line);border-radius:30px;padding:7px 10px}
+.hero{padding:34px 0 24px}.eyebrow{font-size:11px;color:#c49bff;text-transform:uppercase;letter-spacing:2.5px;font-weight:800}.hero h1{font-size:clamp(30px,6vw,48px);line-height:1.08;margin:9px 0}.hero h1 span{color:#bb8aff}.hero p{color:var(--muted);max-width:680px;margin:0}
+.layout{display:grid;grid-template-columns:250px 1fr;gap:16px}.side,.card{background:linear-gradient(155deg,#191428,#110e19);border:1px solid var(--line);border-radius:17px}.side{padding:13px;height:max-content}.navbtn{width:100%;display:flex;gap:10px;align-items:center;text-align:left;background:transparent;color:#c9bdd9;border:0;border-radius:10px;padding:12px;cursor:pointer;margin:2px 0}.navbtn.active,.navbtn:hover{background:#2a1c40;color:white}.navbtn .ico{width:22px;text-align:center;color:#c49bff}.side-note{margin:15px 5px 4px;padding:12px;border-top:1px solid var(--line);font-size:11px;color:var(--muted)}
+main{min-width:0}.card{padding:19px;margin-bottom:15px}.card h2{font-size:16px;margin:0 0 4px}.sub{font-size:12px;color:var(--muted);margin:0 0 16px}
+.row{display:flex;align-items:center;justify-content:space-between;gap:12px}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:13px}
+.stat{background:#100d18;border:1px solid var(--line);border-radius:12px;padding:14px}.stat strong{font-size:23px;display:block}.stat span{font-size:11px;color:var(--muted)}
+.btn{border:0;border-radius:10px;padding:11px 15px;font-weight:750;color:#fff;background:linear-gradient(135deg,var(--purple),var(--purple2));cursor:pointer}.btn.secondary{background:#241b34;border:1px solid #49365f;color:#e9ddff}.btn:disabled{opacity:.48;cursor:not-allowed}
+.connect{border:1px dashed #604582;background:#0e0b16;border-radius:14px;padding:25px 15px;text-align:center;display:flex;align-items:center;flex-direction:column}.qr{height:106px;width:106px;border-radius:13px;border:1px solid #49365f;background:repeating-linear-gradient(45deg,#20172f 0 7px,#100d18 7px 14px);display:grid;place-items:center;font-size:32px;color:#c59aff;margin-bottom:12px}.connect b{font-size:14px}.connect p{font-size:12px;color:var(--muted);max-width:420px;margin:5px 0 15px}
+.notice{background:#251d12;border:1px solid #5a4525;color:#e8d1a4;padding:11px 13px;border-radius:10px;font-size:11px;margin-top:13px}
+.command{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid #2a2238}.command:last-child{border-bottom:0}.command code{color:#c49bff;font-weight:800}.command small{display:block;color:var(--muted);font-size:11px}.toggle{width:42px;height:24px;border-radius:20px;border:1px solid #514365;background:#282132;position:relative;cursor:pointer;flex-shrink:0}.toggle:after{content:"";position:absolute;width:16px;height:16px;top:3px;left:3px;border-radius:50%;background:#aaa;transition:.2s}.toggle.on{background:#56318c;border-color:#9c68e8}.toggle.on:after{left:21px;background:white}
+.field{display:grid;gap:6px;margin:12px 0}.field label{font-size:12px;color:#cfc3df}.field input{width:100%;border:1px solid #403451;background:#0d0a14;color:white;padding:12px;border-radius:9px;outline:none}.field input:focus{border-color:#a66bff}
+.authbox{max-width:440px;margin:25px auto}.tabs{display:flex;gap:7px;margin-bottom:15px}.tabs button{flex:1}.hidden{display:none!important}.muted{color:var(--muted)}.small{font-size:11px}.footer{text-align:center;color:#716681;font-size:11px;padding-top:18px}
+.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#211831;border:1px solid #604582;padding:10px 15px;border-radius:10px;display:none;z-index:5;font-size:12px}
+@media(max-width:760px){.wrap{padding:14px 12px 35px}.layout{grid-template-columns:1fr}.side{display:flex;overflow:auto;padding:7px;gap:4px}.navbtn{white-space:nowrap;width:auto;padding:10px}.side-note{display:none}.grid2{grid-template-columns:1fr 1fr}.card{padding:15px}.status{display:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+ <div class="brand"><div class="mark">Z</div><div><b>ZHARK BOT</b><small>CONNECT PANEL</small></div></div>
+ <div class="top-actions"><span class="status">● PAINEL DEMONSTRATIVO</span><button class="btn secondary" id="accountBtn">Entrar / Criar conta</button></div>
+</header>
+<section class="hero">
+ <div class="eyebrow">WhatsApp automation platform</div>
+ <h1>Seu WhatsApp.<br><span>Seus comandos.</span></h1>
+ <p>Gerencie suas configurações do ZHARK BOT em um só lugar. Cada usuário terá sua própria conta e, quando o serviço de conexão estiver instalado, sua própria sessão de WhatsApp.</p>
+</section>
+
+<div class="layout">
+ <aside class="side">
+  <button class="navbtn active" data-page="overview"><span class="ico">⌂</span> Visão geral</button>
+  <button class="navbtn" data-page="connect"><span class="ico">▦</span> Conectar WhatsApp</button>
+  <button class="navbtn" data-page="commands"><span class="ico">⌘</span> Comandos</button>
+  <button class="navbtn" data-page="account"><span class="ico">♙</span> Minha conta</button>
+  <div class="side-note">ZHARK BOT CONNECT<br>Interface inicial · v1.0</div>
+ </aside>
+
+ <main>
+  <section id="page-overview">
+   <div class="card">
+    <div class="row"><div><h2>Painel de controle</h2><p class="sub">Resumo da sua conta e conexão</p></div><span class="small muted">STATUS: DEMO</span></div>
+    <div class="grid2">
+     <div class="stat"><strong id="connectionStat">0</strong><span>WhatsApp conectado</span></div>
+     <div class="stat"><strong id="commandsStat">6</strong><span>Comandos disponíveis</span></div>
+     <div class="stat"><strong>—</strong><span>Última atividade</span></div>
+     <div class="stat"><strong>Demo</strong><span>Estado do serviço</span></div>
+    </div>
+   </div>
+   <div class="card">
+    <h2>Comece por aqui</h2><p class="sub">Configure sua conta e veja as funções disponíveis.</p>
+    <div class="row"><div><b class="small">01 · Conta</b><div class="small muted">A interface de cadastro está pronta para integração.</div></div><button class="btn secondary" data-go="account">Abrir</button></div>
+    <div class="row" style="margin-top:16px"><div><b class="small">02 · WhatsApp</b><div class="small muted">Conexão individual por QR Code.</div></div><button class="btn secondary" data-go="connect">Ver conexão</button></div>
+    <div class="row" style="margin-top:16px"><div><b class="small">03 · Comandos</b><div class="small muted">Ative ou desative comandos na interface.</div></div><button class="btn secondary" data-go="commands">Configurar</button></div>
+   </div>
+  </section>
+
+  <section id="page-connect" class="hidden">
+   <div class="card">
+    <h2>Conectar WhatsApp</h2><p class="sub">Uma sessão separada para cada usuário.</p>
+    <div class="connect"><div class="qr">⌗</div><b>QR Code indisponível nesta versão</b><p>O QR Code real será gerado pelo servidor de conexão. Não escaneie códigos de demonstração nem compartilhe sua sessão.</p><button class="btn" disabled>Gerar QR Code</button></div>
+    <div class="notice">Esta página está hospedada como site estático. Para gerar QR Codes reais, receber mensagens e manter sessões individuais, ainda é necessário um backend em execução. O GitHub Pages sozinho não executa bots.</div>
+   </div>
+   <div class="card"><h2>Minhas conexões</h2><p class="sub">Nenhuma sessão registrada.</p><div class="small muted">Quando a integração estiver pronta, suas conexões aparecerão aqui. Nunca armazene credenciais ou arquivos de sessão diretamente no navegador público.</div></div>
+  </section>
+
+  <section id="page-commands" class="hidden">
+   <div class="card"><h2>Gerenciar comandos</h2><p class="sub">Ative ou desative as opções da interface. Isso ainda não altera um bot conectado.</p>
+    <div id="commandList">
+     <div class="command"><div><code>/menu</code><small>Mostra a lista de comandos</small></div><button class="toggle on" aria-label="Ativar menu"></button></div>
+     <div class="command"><div><code>/ping</code><small>Testa a resposta do bot</small></div><button class="toggle on" aria-label="Ativar ping"></button></div>
+     <div class="command"><div><code>/dono</code><small>Mostra o proprietário</small></div><button class="toggle on" aria-label="Ativar dono"></button></div>
+     <div class="command"><div><code>/info</code><small>Mostra informações do bot</small></div><button class="toggle on" aria-label="Ativar info"></button></div>
+     <div class="command"><div><code>/fig</code><small>Cria figurinha a partir de imagem</small></div><button class="toggle on" aria-label="Ativar figurinha"></button></div>
+     <div class="command"><div><code>/ia</code><small>Responde usando inteligência artificial</small></div><button class="toggle on" aria-label="Ativar IA"></button></div>
+    </div>
+   </div>
+  </section>
+
+  <section id="page-account" class="hidden">
+   <div class="card authbox">
+    <h2>Minha conta</h2><p class="sub">Demonstração visual de login e cadastro.</p>
+    <div class="tabs"><button class="btn" id="loginTab">Entrar</button><button class="btn secondary" id="registerTab">Criar conta</button></div>
+    <form id="accountForm">
+     <div class="field"><label for="email">E-mail</label><input id="email" type="email" placeholder="voce@email.com" required></div>
+     <div class="field"><label for="password">Senha</label><input id="password" type="password" placeholder="Sua senha" minlength="6" required></div>
+     <button class="btn" type="submit" id="submitAccount">Entrar</button>
+    </form>
+    <p class="small muted" id="authNote">O formulário ainda não cria contas reais. É necessário conectar um serviço de autenticação seguro antes de publicar login funcional.</p>
+   </div>
+  </section>
+ </main>
+</div>
+<footer class="footer">ZHARK BOT CONNECT · Painel de interface · Não afiliado ao WhatsApp</footer>
+</div>
+<div class="toast" id="toast"></div>
+<script>
+const pages=['overview','connect','commands','account'];
+function showPage(name){pages.forEach(p=>document.getElementById('page-'+p).classList.toggle('hidden',p!==name));document.querySelectorAll('.navbtn').forEach(b=>b.classList.toggle('active',b.dataset.page===name));}
+document.querySelectorAll('.navbtn').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));
+document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.go)));
+document.getElementById('accountBtn').addEventListener('click',()=>showPage('account'));
+function toast(t){const el=document.getElementById('toast');el.textContent=t;el.style.display='block';setTimeout(()=>el.style.display='none',2300)}
+document.querySelectorAll('.toggle').forEach(b=>b.addEventListener('click',()=>{b.classList.toggle('on');toast('Preferência alterada nesta demonstração.');}));
+let mode='login';
+function setMode(m){mode=m;document.getElementById('submitAccount').textContent=m==='login'?'Entrar':'Criar conta';document.getElementById('loginTab').className=m==='login'?'btn':'btn secondary';document.getElementById('registerTab').className=m==='register'?'btn':'btn secondary';}
+document.getElementById('loginTab').onclick=()=>setMode('login');
+document.getElementById('registerTab').onclick=()=>setMode('register');
+document.getElementById('accountForm').addEventListener('submit',e=>{e.preventDefault();toast('Login/cadastro ainda precisa de autenticação no servidor.');});
+</script>
+</body>
+</html>
